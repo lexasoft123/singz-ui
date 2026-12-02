@@ -251,8 +251,7 @@ pub fn select_field(id: impl Into<ElementId>, label: impl Into<SharedString>) ->
         .child(select_arrow())
 }
 
-/// Full-viewport modal material. GPUI 0.9 has no backdrop-filter API;
-/// the host must provide a blurred snapshot behind this scrim when required.
+/// Full-viewport plain dim layer; no backdrop snapshot is needed.
 pub fn modal_scrim() -> Div {
     div()
         .absolute()
@@ -260,8 +259,14 @@ pub fn modal_scrim() -> Div {
         .flex()
         .items_center()
         .justify_center()
-        .bg(rgba(0x0806039e))
+        .bg(rgba(0x080603d1))
         .occlude()
+}
+
+#[cfg(test)]
+#[::core::prelude::v1::test]
+fn modal_scrim_uses_no_blur_dim() {
+    assert_eq!(modal_scrim().style().background, Some(rgba(0x080603d1).into()));
 }
 
 pub fn modal_card() -> Div {
